@@ -8,7 +8,7 @@
 
 | Nhóm | Kết quả quan sát trên 4 ảnh | Ví dụ |
 |---|---|---|
-| G1 · Trẻ em và xe buýt | Xe buýt nằm bên phải trong cả bốn ảnh. Trẻ đang bước hoặc chạy ra đường, đã thấy gần như toàn thân. Bộ ảnh thể hiện được lúc trẻ vừa rời mép xe, còn thiếu khoảnh khắc chỉ đầu hoặc vai trẻ ló ra. | [Trẻ sát đuôi xe buýt](../ai_images/gt1_03.jpeg) |
+| G1 · Trẻ em và xe buýt | Xe buýt nằm bên phải trong cả bốn ảnh. Trẻ đang bước hoặc chạy ra đường và đã thấy gần như toàn thân. Ảnh 03 cho thấy trẻ ở cạnh đuôi xe, trong khi prompt yêu cầu trẻ xuất hiện ở góc đầu xe. Bộ ảnh còn thiếu khoảnh khắc chỉ đầu hoặc vai trẻ ló ra. Một khung hình cũng chưa đủ xác nhận xe đang đỗ theo kịch bản của đề. | [Trẻ sát đuôi xe buýt](../ai_images/gt1_03.jpeg) |
 | G2 · Đêm mưa | Thấy giọt nước trên kính, bóng người băng đường và vệt đèn trắng, đỏ phản xuống mặt nhựa. Ở ảnh thứ hai, cần gạt nước cắt ngang tầm nhìn. Dáng chạy và vị trí xe buýt bên phải khá giống nhau giữa các ảnh. | [Người qua đường dưới mưa](../ai_images/gt2_02.jpeg) |
 | G3 · Ngõ hẹp ban ngày | Ô tô đỗ sát mép ngõ, xe máy xếp dọc hai bên, người đi bộ và người lái xe dùng chung lối ở giữa. Trong ảnh thứ ba, người đi bộ gần camera hiện rõ trong khi các đối tượng ở sâu trong ngõ nhỏ và chồng lên nhau. | [Người đi bộ giữa ngõ](../ai_images/gt3_03.jpeg) |
 | G4 · Sương mù và ngược sáng | Hai ảnh đầu có sương dày làm mờ người và xe ở xa. Hai ảnh sau có nắng chiếu thẳng vào camera, người băng đường hiện thành bóng tối và đổ bóng dài. Hai điều kiện đều làm mất chi tiết, nhưng đường viền người trong ảnh ngược sáng rõ hơn. | [Sương mù](../ai_images/gt4_02.jpeg) · [Ngược sáng](../ai_images/gt4_03.jpeg) |
@@ -32,9 +32,9 @@ Generate realistic automotive front-camera images for an autonomous driving data
 
 **Chất lượng ảnh.** Hạn chế dễ thấy nhất là sự lặp lại trong cùng nhóm. Ở G2, người thường sải bước trước xe buýt bên phải, dù vị trí đèn và giọt mưa thay đổi. Ở G5, hai ảnh gần trùng bố cục nên việc giữ cả hai làm tăng số lượng nhiều hơn mức đa dạng cảnh. Dấu công cụ ở cùng vị trí trong 16 ảnh đầu cũng là một chi tiết lặp ngoài nội dung giao thông.
 
-**Kết quả rà nhãn.** Tệp nộp có 220 box cho 20 ảnh, gồm 130 `person`, 66 `car` và 24 `bus`. Có 58 box bật `occluded`. Ba ảnh cuối của G5 lần lượt có 15, 14 và 21 box `person`. [Tệp nhãn](../ai_images/boxes.xml)
+**Kết quả rà nhãn.** Tệp nộp có 341 box cho 20 ảnh, gồm 234 `person`, 84 `car` và 23 `bus`. Có 183 box bật `occluded`. Trong bốn ảnh giờ tan tầm, số box `person` lần lượt là 41, 44, 42 và 39. Ở hậu cảnh G5, nhiều người chỉ lộ đầu hoặc vai, nên đường bao khó xác định hơn so với các đối tượng ở tiền cảnh. [Tệp nhãn](../ai_images/boxes.xml)
 
-Sau khi rà lại, xe buýt lớn bên phải ảnh G1 số 01 đã có nhãn `bus`. Trẻ qua đường ở G1 ảnh 02, 03 và người chạy qua đường ở G2 ảnh 01 đều có nhãn `person`. [Xe buýt ở G1](../ai_images/gt1_01.jpeg) · [Người băng đường ở G2](../ai_images/gt2_01.jpeg)
+Trong ảnh sương mù G4 số 02, người đi bộ bên trái và người lái xe máy bên phải có hai box `person` riêng. Với người lái xe, box bao phần cơ thể thấy được, chừa bánh xe ở ngoài. Người chạy qua đường ở ảnh đêm mưa G2 số 01 cũng có box riêng với xe buýt ở bên phải. [Đối chiếu G4](../ai_images/gt4_02.jpeg) · [Đối chiếu G2](../ai_images/gt2_01.jpeg)
 
 ## So với 30 ảnh CARLA
 
